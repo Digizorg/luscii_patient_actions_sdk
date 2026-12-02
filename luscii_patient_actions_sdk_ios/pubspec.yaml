@@ -19,7 +19,7 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  luscii_patient_actions_sdk_platform_interface: ^0.11.2
+  luscii_patient_actions_sdk_platform_interface: ^0.11.2+1
 
 dev_dependencies:
   flutter_test:
