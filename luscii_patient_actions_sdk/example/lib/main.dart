@@ -1,11 +1,12 @@
 import 'dart:io' show Platform;
-import 'package:flutter/material.dart';
+
 import 'package:flutter_svg/svg.dart';
 import 'package:luscii_patient_actions_sdk/luscii_patient_actions_sdk.dart'
     as luscii_sdk;
 import 'package:luscii_patient_actions_sdk/model/luscii_sdk_action.dart';
 import 'package:luscii_patient_actions_sdk/model/luscii_sdk_launchable_status.dart';
 import 'package:luscii_patient_actions_sdk/result/luscii_sdk_result.dart';
+import 'package:material_ui/material_ui.dart';
 
 // API key can be injected via environment variables or substituted during CI/CD
 String get apiKey {

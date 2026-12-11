@@ -23,7 +23,7 @@ variables:
   - group: "Mobile Luscii Patient SDK"
 
   - name: FLUTTER_VERSION
-    value: "3.50.1"
+    value: "3.50.3"
   - name: FLUTTER_CHANNEL
     value: "stable"
   - name: PKG_DIR
