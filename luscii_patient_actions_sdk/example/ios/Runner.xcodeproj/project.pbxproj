@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
+		45168FDF2E1D99EC004E3216 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 45168FDE2E1D99EC004E3216 /* FlutterGeneratedPluginSwiftPackage */; };
 		509A0A68EEA52D8C47684C0F /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A496A06F3652E0B370A1EFA /* Pods_Runner.framework */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		79D1DB0C3C4E2F4F7D109A34 /* Pods_Runner_RunnerUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8BFBAB75620BD8A0C605C828 /* Pods_Runner_RunnerUITests.framework */; };
@@ -83,6 +84,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				79D1DB0C3C4E2F4F7D109A34 /* Pods_Runner_RunnerUITests.framework in Frameworks */,
+				45168FDF2E1D99EC004E3216 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -192,6 +194,9 @@
 				45168FD12E1D991B004E3216 /* RunnerUITests */,
 			);
 			name = RunnerUITests;
+			packageProductDependencies = (
+				45168FDE2E1D99EC004E3216 /* FlutterGeneratedPluginSwiftPackage */,
+			);
 			productName = RunnerUITests;
 			productReference = 45168FD02E1D991B004E3216 /* RunnerUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -856,6 +861,10 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 /* Begin XCSwiftPackageProductDependency section */
+		45168FDE2E1D99EC004E3216 /* FlutterGeneratedPluginSwiftPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FlutterGeneratedPluginSwiftPackage;
+		};
 		78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FlutterGeneratedPluginSwiftPackage;
