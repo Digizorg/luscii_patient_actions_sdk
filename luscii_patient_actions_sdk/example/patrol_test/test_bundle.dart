@@ -10,6 +10,7 @@ import 'package:test_api/src/backend/invoker.dart';
 
 // START: GENERATED TEST IMPORTS
 import 'app_test.dart' as app_test;
+
 // END: GENERATED TEST IMPORTS
 
 Future<void> main() async {
