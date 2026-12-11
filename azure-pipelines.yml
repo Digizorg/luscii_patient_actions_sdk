@@ -173,9 +173,9 @@ stages:
       - bash: |
           set -euo pipefail
           # Update this path to the Xcode installed on your macOS agent, if needed:
-          # sudo xcode-select -s /Applications/Xcode_26.2.app
-          xcodes select 26.2
-        displayName: "Select Xcode Version"
+          # sudo xcode-select -s /Applications/Xcode_27.2.app
+          xcodes select 27.2
+        displayName: "Select Xcode 27.2"
 
       - bash: |
           set -euo pipefail
@@ -194,13 +194,19 @@ stages:
 
       - bash: |
           set -euo pipefail
-          # Create + boot simulator matching "iPhone 17" name where possible
-          RUNTIME_ID="$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;d=json.load(sys.stdin);print([r["identifier"] for r in d["runtimes"] if r.get("isAvailable") and "iOS" in r.get("name", "")][-1])')"
-          DEVICE_TYPE="$(xcrun simctl list devicetypes -j | python3 -c 'import json,sys;d=json.load(sys.stdin);print([t["identifier"] for t in d["devicetypes"] if "iPhone 17" in t["name"]][-1])')"
-          UDID="$(xcrun simctl create "iPhone 17 CI" "$DEVICE_TYPE" "$RUNTIME_ID")"
-          xcrun simctl boot "$UDID"
+          RUNTIME_ID="com.apple.CoreSimulator.SimRuntime.iOS-27-2"
+          MODEL="$(xcrun simctl list runtimes -j | jq -er --arg runtime "$RUNTIME_ID" '
+            [.runtimes[] | select(.isAvailable and .identifier == $runtime)
+             | .supportedDeviceTypes[] | select(.productFamily == "iPhone") | .name]
+            | map(select(startswith("iPhone 18"))) as $preferred
+            | ($preferred[] | select(. == "iPhone 18 Pro")) // $preferred[0] // .[0]
+              // error("No compatible iPhone found for \($runtime)")
+          ')"
+          echo "Booting $MODEL on iOS 27.2"
+          UDID="$(xcrun simctl create "$MODEL CI" "$MODEL" "$RUNTIME_ID")"
+          xcrun simctl bootstatus "$UDID" -b
           echo "##vso[task.setvariable variable=SIM_UDID]$UDID"
-        displayName: "Create + boot iOS simulator"
+        displayName: "Boot iPhone simulator on iOS 27.2"
 
       - bash: |
           set -euo pipefail
