@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Luscii/actions-sdk-ios.git",
       "state" : {
-        "revision" : "1bd24d6362290283cacef637070573c9d8ce2628",
-        "version" : "2.2.0"
+        "revision" : "a707c90dada1760ad4ff82f0f5807313eaf6f819",
+        "version" : "2.4.0"
       }
     }
   ],

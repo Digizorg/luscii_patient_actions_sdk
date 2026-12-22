@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0+1] - 2026-12-21
+
+### Added
+- Added `LaunchableSdkStatusNotLaunchable`, the status of an action that cannot be launched yet and has no known date for when it can be. **Breaking:** an exhaustive `switch` on `LusciiSdkLaunchableStatus` needs a case for it.
+
+### Fixed
+- iOS: Updated the native `actions-sdk-ios` dependency from `2.2.0` to `2.4.0`, fixing a crash that sometimes happened when scheduled and additional actions loaded at the same time.
+- Android: Actions with the `not_launchable` status no longer make `getTodayActions`, `getSelfCareActions` and `getExtraActions` throw.
+
+### Changed
+- iOS: The iOS SDK no longer reports before and after dates, so iOS never returns `LaunchableSdkStatusBefore` or `LaunchableSdkStatusAfter`. An action that is not launchable and not completed now has the status `LaunchableSdkStatusNotLaunchable`.
+
 ## [0.11.2+1] - 2026-11-27
 
 ### Fixed

@@ -16,18 +16,11 @@ extension Action {
     ]
   }
   
+  // ActionsKit 2.4.0 removed `launchableStatus`, so derive it here.
   private func serializeLaunchableStatus() -> String {
-    switch launchableStatus {
-    case .launchable:
-      return "launchable"
-    case .completed(let date):
-      return "completed:\(date.timeIntervalSince1970)"
-    case .after(let date):
-      return "after:\(date.timeIntervalSince1970)"
-    case .before(let date):
-      return "before:\(date.timeIntervalSince1970)"
-    @unknown default:
-      return "unknown"
+    if let completedAt {
+      return "completed:\(completedAt.timeIntervalSince1970)"
     }
+    return isLaunchable ? "launchable" : "not_launchable"
   }
 }

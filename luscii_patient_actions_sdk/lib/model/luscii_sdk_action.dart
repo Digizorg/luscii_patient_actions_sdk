@@ -120,6 +120,9 @@ class LusciiSdkAction {
     if (status == 'launchable') {
       return LaunchableSdkStatusLaunchable();
     }
+    if (status == 'not_launchable') {
+      return LaunchableSdkStatusNotLaunchable();
+    }
 
     final date = _parseDateFromStatus(status);
     if (status.startsWith('completed:')) {

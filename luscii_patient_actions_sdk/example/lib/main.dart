@@ -313,6 +313,8 @@ class _HomePageState extends State<HomePage> {
                       switch (launchableStatus) {
                         case LaunchableSdkStatusLaunchable():
                           message = 'Launchable';
+                        case LaunchableSdkStatusNotLaunchable():
+                          message = 'Not launchable';
                         case LaunchableSdkStatusCompleted(
                           completedAt: final completedAt,
                         ):

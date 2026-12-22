@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0+1] - 2026-12-21
+
+### Fixed
+- Updated the native `actions-sdk-ios` dependency from `2.2.0` to `2.4.0` in `Package.swift` and the podspec, fixing a crash that sometimes happened when scheduled and additional actions loaded at the same time.
+
+### Changed
+- `actions-sdk-ios` `2.4.0` removed `Action.launchableStatus`, so the status now comes from `completedAt` and `isLaunchable`: `completed:<timestamp>`, `launchable` or `not_launchable`. iOS no longer sends `before:` or `after:` statuses.
+
 ## [0.11.2+1] - 2026-11-27
 
 ### Fixed

@@ -242,6 +242,36 @@ void main() {
       expect(success.value[1].completedAt, isNull);
     });
 
+    test('getTodayActions - not launchable status', () async {
+      when(() => lusciiPatientActionsSdkPlatform.getTodayActions()).thenAnswer(
+        (_) => Future.value([
+          {
+            'id': 'action3',
+            'name': 'Action 3',
+            'icon': 'icon3',
+            'isLaunchable': false,
+            'launchableStatus': 'not_launchable',
+            'completedAt': null,
+          },
+        ]),
+      );
+
+      final result = await getTodayActions();
+
+      expect(
+        result,
+        isA<LusciiSdkSuccess<List<LusciiSdkAction>, LusciiSdkError>>(),
+      );
+      final success =
+          result as LusciiSdkSuccess<List<LusciiSdkAction>, LusciiSdkError>;
+      expect(success.value.length, 1);
+      expect(success.value[0].isLaunchable, false);
+      expect(
+        success.value[0].launchableStatus,
+        isA<LaunchableSdkStatusNotLaunchable>(),
+      );
+    });
+
     test('getActions - LusciiSdkException', () async {
       when(() => lusciiPatientActionsSdkPlatform.getTodayActions()).thenThrow(
         LusciiSdkException(reason: 'Invalid response from native platform'),
