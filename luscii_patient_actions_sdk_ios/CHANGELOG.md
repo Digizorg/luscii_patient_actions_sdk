@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - `actions-sdk-ios` `2.4.0` removed `Action.launchableStatus`, so the status now comes from `completedAt` and `isLaunchable`: `completed:<timestamp>`, `launchable` or `not_launchable`. iOS no longer sends `before:` or `after:` statuses.
+- Removed the ActionsKit call queue added in `0.11.2+1`, so calls can run in parallel again.
 
 ## [0.11.2+1] - 2026-11-27
 

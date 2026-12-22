@@ -3,8 +3,6 @@ import UIKit
 @preconcurrency import Actions
 
 public class LusciiPatientActionsSdkPlugin: NSObject, FlutterPlugin {
-  @MainActor private static var pendingSDKCall: Task<Void, Never>?
-
   private var _luscii: Any?
   
   private var fetchedTodaysTasks: [Action]?
@@ -39,12 +37,9 @@ public class LusciiPatientActionsSdkPlugin: NSObject, FlutterPlugin {
       return
     }
 
-    // Flutter delivers this channel on the main thread. Each task waits for
-    // the previous call to finish so ActionsKit requests do not overlap.
+    // Flutter delivers this channel on the main thread.
     MainActor.assumeIsolated {
-      let previousCall = Self.pendingSDKCall
-      Self.pendingSDKCall = Task { @MainActor in
-        await previousCall?.value
+      _ = Task { @MainActor in
         await handleSDKCall(call, result: result)
       }
     }

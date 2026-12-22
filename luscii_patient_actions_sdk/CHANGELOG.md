@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - iOS: The iOS SDK no longer reports before and after dates, so iOS never returns `LaunchableSdkStatusBefore` or `LaunchableSdkStatusAfter`. An action that is not launchable and not completed now has the status `LaunchableSdkStatusNotLaunchable`.
+- iOS: Luscii SDK calls can run in parallel again. The one-at-a-time queue from `0.11.2+1` is no longer needed with `actions-sdk-ios` `2.4.0`.
 
 ## [0.11.2+1] - 2026-11-27
 
