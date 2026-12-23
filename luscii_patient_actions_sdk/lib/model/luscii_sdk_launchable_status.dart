@@ -4,6 +4,9 @@ sealed class LusciiSdkLaunchableStatus {}
 /// The Luscii launchable is launchable.
 class LaunchableSdkStatusLaunchable extends LusciiSdkLaunchableStatus {}
 
+/// The Luscii launchable is not launchable, and no launch date is known.
+class LaunchableSdkStatusNotLaunchable extends LusciiSdkLaunchableStatus {}
+
 /// The Luscii launchable is completed.
 class LaunchableSdkStatusCompleted extends LusciiSdkLaunchableStatus {
   /// Creates a new [LaunchableSdkStatusCompleted] with the given [completedAt].
