@@ -3,43 +3,80 @@ name: Publish to pub.dev
 on:
   push:
     tags:
-      - "luscii_patient_actions_sdk_platform_interface-v*"
-      - "luscii_patient_actions_sdk_android-v*"
-      - "luscii_patient_actions_sdk_ios-v*"
-      - "luscii_patient_actions_sdk-v*"
+      # One shared version, including optional build metadata (e.g. 0.12.0+1).
+      - "[0-9]+.[0-9]+.[0-9]*"
+
+concurrency:
+  group: publish-to-pub-dev
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
-  publish:
+  verify:
+    if: github.event.created
     runs-on: ubuntu-latest
-
-    permissions:
-      id-token: write # Required for OIDC authentication to pub.dev
-
+    strategy:
+      matrix:
+        package:
+          - luscii_patient_actions_sdk_platform_interface
+          - luscii_patient_actions_sdk_ios
+          - luscii_patient_actions_sdk_android
+          - luscii_patient_actions_sdk
+    defaults:
+      run:
+        working-directory: ${{ matrix.package }}
     steps:
       - uses: actions/checkout@v5
-
-      - uses: dart-lang/setup-dart@v1
-
-      - name: Extract package name from tag
-        id: package
+      - name: Check that the package version matches the tag
         run: |
-          # Tag format: package-name-v1.2.3
-          # Extract package name by removing -v* suffix
-          PACKAGE_NAME=$(echo "${{ github.ref_name }}" | sed 's/-v.*//')
-          echo "name=$PACKAGE_NAME" >> $GITHUB_OUTPUT
-          echo "Publishing package: $PACKAGE_NAME"
+          version=$(yq -r '.version' pubspec.yaml)
+          if [[ "$version" != "$GITHUB_REF_NAME" ]]; then
+            echo "::error::Package version $version does not match tag $GITHUB_REF_NAME"
+            exit 1
+          fi
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.3"
+      - run: flutter pub get
+      - run: flutter test --no-pub
 
-      - name: Install dependencies
-        run: |
-          cd ${{ steps.package.outputs.name }}
-          dart pub get
+  # Each publish job runs Dart's package validation before uploading.
+  # As with dart pub publish --force, warnings are allowed but errors stop the release.
+  platform_interface:
+    needs: verify
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: luscii_patient_actions_sdk_platform_interface
+      ignore-warnings: true
 
-      - name: Run tests
-        run: |
-          cd ${{ steps.package.outputs.name }}
-          dart test
+  ios:
+    needs: platform_interface
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: luscii_patient_actions_sdk_ios
+      ignore-warnings: true
 
-      - name: Publish to pub.dev
-        run: |
-          cd ${{ steps.package.outputs.name }}
-          dart pub publish --force
+  android:
+    needs: ios
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: luscii_patient_actions_sdk_android
+      ignore-warnings: true
+
+  sdk:
+    needs: android
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: luscii_patient_actions_sdk
+      ignore-warnings: true
