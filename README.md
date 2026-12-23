@@ -198,6 +198,18 @@ cd luscii_patient_actions_sdk/example
 patrol test integration_test/app_test.dart
 ```
 
+## Publishing all four packages
+
+Only developers with push access to this repository can trigger a release.
+From the merged release commit, create and push a single Git tag matching the
+version in all four `pubspec.yaml` files, including any `+build` suffix.
+For example, to publish `0.13.0+1`, run
+
+```sh
+git tag 0.13.0+1
+git push origin 0.13.0+1
+```
+
 [coverage_badge]: luscii_patient_actions_sdk/coverage_badge.svg
 [license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
 [license_link]: https://opensource.org/licenses/MIT
